@@ -187,8 +187,7 @@ query {
 ## Running Tests
 
 ```bash
-cd backend
-uv run pytest ../tests/ -v
+uv run pytest
 ```
 
 ---
