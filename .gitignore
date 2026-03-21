@@ -129,3 +129,5 @@ dmypy.json
 .pyre/
 
 .DS_Store
+.ruff_cache/
+.pytest_cache/

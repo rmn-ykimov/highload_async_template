@@ -20,6 +20,7 @@ class TestAssignmentAPI:
         assert assignment.first_term == Decimal('10.50')
         assert assignment.second_term == Decimal('20.50')
         assert assignment.sum is None  # sum not calculated yet
+        assert assignment.status == Assignment.StatusChoices.PENDING
 
     def test_get_assignment(self, api_client, assignment_data):
         """Test getting Assignment via API"""
@@ -27,7 +28,8 @@ class TestAssignmentAPI:
         assignment = Assignment.objects.create(
             first_term=Decimal('10.50'),
             second_term=Decimal('20.50'),
-            sum=Decimal('31.00')
+            sum=Decimal('31.00'),
+            status=Assignment.StatusChoices.COMPLETED
         )
         
         url = reverse('assignments-detail', args=[assignment.id])
@@ -37,6 +39,7 @@ class TestAssignmentAPI:
         assert response.data['first_term'] == '10.50'
         assert response.data['second_term'] == '20.50'
         assert response.data['sum'] == '31.00'
+        assert response.data['status'] == 'COMPLETED'
 
     def test_invalid_data(self, api_client):
         """Test input data validation"""
@@ -64,6 +67,7 @@ class TestAssignmentAPI:
         # Check result
         assignment.refresh_from_db()
         assert assignment.sum == Decimal('31.00')
+        assert assignment.status == Assignment.StatusChoices.COMPLETED
 
     def test_list_assignments(self, api_client):
         """Test getting list of Assignments"""
@@ -99,12 +103,14 @@ class TestAssignmentModel:
         assert assignment.first_term == Decimal('10.50')
         assert assignment.second_term == Decimal('20.50')
         assert assignment.sum is None
+        assert assignment.status == Assignment.StatusChoices.PENDING
 
     def test_assignment_string_representation(self):
         """Test model string representation"""
         assignment = Assignment.objects.create(
             first_term=Decimal('10.50'),
             second_term=Decimal('20.50'),
-            sum=Decimal('31.00')
+            sum=Decimal('31.00'),
+            status=Assignment.StatusChoices.COMPLETED
         )
-        assert str(assignment) == f"Assignment object ({assignment.id})"
+        assert str(assignment) == f"Assignment {assignment.id} - COMPLETED"
