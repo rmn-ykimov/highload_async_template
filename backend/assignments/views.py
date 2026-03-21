@@ -22,5 +22,5 @@ class AssignmentViewSet(viewsets.ModelViewSet):
                 transaction.on_commit(lambda: task_execute.delay(job_params))
 
         except Exception as e:
-            raise APIException(str(e))
+            raise APIException(str(e)) from e
 

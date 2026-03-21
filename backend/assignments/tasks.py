@@ -37,4 +37,4 @@ def task_execute(self, job_params):
         except Exception as inner_exc:
             logger.error(f"Failed to update error status for {assignment_id}: {inner_exc}")
             
-        raise self.retry(exc=exc, countdown=2 ** self.request.retries)
+        raise self.retry(exc=exc, countdown=2 ** self.request.retries) from exc

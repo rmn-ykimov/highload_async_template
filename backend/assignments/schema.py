@@ -61,7 +61,7 @@ class Mutation:
                 return map_assignment(assignment)
                 
         except Exception as e:
-            raise Exception(f"Failed to create assignment: {str(e)}")
+            raise Exception(f"Failed to create assignment: {str(e)}") from e
 
 
 schema = strawberry.Schema(query=Query, mutation=Mutation)
