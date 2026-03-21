@@ -44,7 +44,6 @@ query GetAssignment($id: ID!) {
 
 @pytest.mark.django_db
 class TestGraphQLMutation:
-
     def test_create_assignment_mutation(self):
         """Mutation creates an Assignment with PENDING status and null sum"""
         result = schema.execute_sync(
@@ -98,7 +97,6 @@ class TestGraphQLMutation:
 
 @pytest.mark.django_db
 class TestGraphQLQuery:
-
     def test_assignments_query_returns_all(self):
         """Query returns all existing assignments"""
         Assignment.objects.create(

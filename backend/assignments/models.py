@@ -27,7 +27,9 @@ class Assignment(models.Model):
     )
     error_message = models.TextField(blank=True, null=True)
 
-    created_at = models.DateTimeField(default=timezone.now, editable=False, db_index=True)
+    created_at = models.DateTimeField(
+        default=timezone.now, editable=False, db_index=True
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):

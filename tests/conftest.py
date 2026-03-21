@@ -9,7 +9,4 @@ def api_client():
 
 @pytest.fixture
 def assignment_data():
-    return {
-        "first_term": "10.50",
-        "second_term": "20.50"
-    }
+    return {"first_term": "10.50", "second_term": "20.50"}

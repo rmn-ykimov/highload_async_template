@@ -8,7 +8,6 @@ from assignments.tasks import task_execute
 
 
 class AssignmentViewSet(viewsets.ModelViewSet):
-
     serializer_class = AssignmentSerializer
     queryset = Assignment.objects.all()
 
@@ -23,4 +22,3 @@ class AssignmentViewSet(viewsets.ModelViewSet):
 
         except Exception as e:
             raise APIException(str(e)) from e
-

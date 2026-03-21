@@ -37,7 +37,7 @@ class Query:
     @strawberry.field
     def assignments(self) -> list[AssignmentType]:
         return [map_assignment(a) for a in Assignment.objects.all()]
-    
+
     @strawberry.field
     def assignment(self, id: strawberry.ID) -> AssignmentType | None:
         a = Assignment.objects.filter(id=id).first()
@@ -51,15 +51,14 @@ class Mutation:
         try:
             with transaction.atomic():
                 assignment = Assignment.objects.create(
-                    first_term=Decimal(first_term), 
-                    second_term=Decimal(second_term)
+                    first_term=Decimal(first_term), second_term=Decimal(second_term)
                 )
-                
+
                 job_params = {"db_id": assignment.id}
                 transaction.on_commit(lambda: task_execute.delay(job_params))
-                
+
                 return map_assignment(assignment)
-                
+
         except Exception as e:
             raise Exception(f"Failed to create assignment: {str(e)}") from e
 

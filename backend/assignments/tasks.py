@@ -7,8 +7,8 @@ from assignments.models import Assignment
 
 logger = logging.getLogger(__name__)
 
-@shared_task(bind=True, max_retries=3)
 
+@shared_task(bind=True, max_retries=3)
 def task_execute(self, job_params):
     assignment_id = job_params["db_id"]
     logger.info(f"Starting task for Assignment ID {assignment_id}")
@@ -24,8 +24,10 @@ def task_execute(self, job_params):
         assignment.sum = assignment.first_term + assignment.second_term
         assignment.status = Assignment.StatusChoices.COMPLETED
         assignment.save(update_fields=["sum", "status", "updated_at"])
-        
-        logger.info(f"Successfully completed Assignment {assignment_id} with sum {assignment.sum}")
+
+        logger.info(
+            f"Successfully completed Assignment {assignment_id} with sum {assignment.sum}"
+        )
 
     except Exception as exc:
         logger.exception(f"Task failed for Assignment {assignment_id}: {exc}")
@@ -35,6 +37,8 @@ def task_execute(self, job_params):
             assignment.error_message = str(exc)
             assignment.save(update_fields=["status", "error_message", "updated_at"])
         except Exception as inner_exc:
-            logger.error(f"Failed to update error status for {assignment_id}: {inner_exc}")
-            
-        raise self.retry(exc=exc, countdown=2 ** self.request.retries) from exc
+            logger.error(
+                f"Failed to update error status for {assignment_id}: {inner_exc}"
+            )
+
+        raise self.retry(exc=exc, countdown=2**self.request.retries) from exc
