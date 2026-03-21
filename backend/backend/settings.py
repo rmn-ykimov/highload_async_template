@@ -30,10 +30,11 @@ DEBUG = os.environ.get("DEBUG", True)
 
 ALLOWED_HOSTS = ["127.0.0.1", "0.0.0.0"]
 
-if os.environ.get("ALLOWED_HOSTS") is not None:
+allowed_hosts_env = os.environ.get("ALLOWED_HOSTS")
+if allowed_hosts_env is not None:
     try:
-        ALLOWED_HOSTS += os.environ.get("ALLOWED_HOSTS").split(",")
-    except Exception as e:
+        ALLOWED_HOSTS += allowed_hosts_env.split(",")
+    except Exception:
         print("Cant set ALLOWED_HOSTS, using default instead")
 
 # Application definition
