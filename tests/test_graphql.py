@@ -1,10 +1,9 @@
-import pytest
 from decimal import Decimal
-from strawberry import Schema
+
+import pytest
 from assignments.models import Assignment
 from assignments.schema import schema
 from assignments.tasks import task_execute
-
 
 CREATE_ASSIGNMENT_MUTATION = """
 mutation CreateAssignment($firstTerm: String!, $secondTerm: String!) {

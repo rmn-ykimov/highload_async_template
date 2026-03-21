@@ -1,7 +1,8 @@
-import time
 import logging
+import time
+
 from celery import shared_task
-from django.db import transaction
+
 from assignments.models import Assignment
 
 logger = logging.getLogger(__name__)

@@ -1,7 +1,8 @@
-import strawberry
-from typing import List, Optional
-from django.db import transaction
 from decimal import Decimal
+
+import strawberry
+from django.db import transaction
+
 from assignments.models import Assignment
 from assignments.tasks import task_execute
 
@@ -11,9 +12,9 @@ class AssignmentType:
     id: strawberry.ID
     first_term: str
     second_term: str
-    sum: Optional[str]
+    sum: str | None
     status: str
-    error_message: Optional[str]
+    error_message: str | None
     created_at: str
     updated_at: str
 
@@ -34,11 +35,11 @@ def map_assignment(a: Assignment) -> AssignmentType:
 @strawberry.type
 class Query:
     @strawberry.field
-    def assignments(self) -> List[AssignmentType]:
+    def assignments(self) -> list[AssignmentType]:
         return [map_assignment(a) for a in Assignment.objects.all()]
     
     @strawberry.field
-    def assignment(self, id: strawberry.ID) -> Optional[AssignmentType]:
+    def assignment(self, id: strawberry.ID) -> AssignmentType | None:
         a = Assignment.objects.filter(id=id).first()
         return map_assignment(a) if a else None
 

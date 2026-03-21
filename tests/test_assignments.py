@@ -1,9 +1,10 @@
-import pytest
 from decimal import Decimal
-from django.urls import reverse
-from rest_framework import status
+
+import pytest
 from assignments.models import Assignment
 from assignments.tasks import task_execute
+from django.urls import reverse
+from rest_framework import status
 
 
 @pytest.mark.django_db
